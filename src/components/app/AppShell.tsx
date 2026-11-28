@@ -20,13 +20,9 @@ import { cn } from "@/lib/utils";
 import { useQuery } from "convex/react";
 import {
   Building2,
-  Share2,
   Inbox,
   LayoutDashboard,
-  Network,
   LogOut,
-  Megaphone,
-  Newspaper,
   Menu,
   Send,
   Settings,
@@ -61,25 +57,22 @@ type NavItem = {
 };
 
 /**
- * Arborescence Mailaka (structure hiérarchique) :
- * Niveau 1 — Accueil (tableau de bord)
- * Niveau 2 — Rubriques thématiques
- * Niveau 3 — Pages d'action
- * Principe : classer par intention utilisateur, pas par technique.
+ * Navigation volontairement courte (modèle mental « email ») :
+ * Accueil · Mes courriers (Reçus / Envoyés / Suivi) · Organisation · Paramètres.
+ * « Nouveau courrier » est une action principale, pas une entrée de menu.
  */
 const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
   {
-    title: "Vue d'ensemble",
+    title: "Accueil",
     items: [
       { key: "home", label: "Tableau de bord", icon: LayoutDashboard },
     ],
   },
   {
-    title: "Courrier",
+    title: "Mes courriers",
     items: [
-      { key: "send", label: "Nouveau courrier", icon: Upload },
-      { key: "inbox", label: "Courriers reçus", icon: Inbox },
-      { key: "sent", label: "Courriers envoyés", icon: Send },
+      { key: "inbox", label: "Reçus", icon: Inbox },
+      { key: "sent", label: "Envoyés", icon: Send },
       { key: "tracking", label: "Suivi", icon: Route },
     ],
   },
@@ -97,6 +90,17 @@ const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
 ];
 
 const ALL_NAV = NAV_GROUPS.flatMap((g) => g.items);
+
+const VIEW_LABELS: Record<AppView, string> = {
+  home: "Tableau de bord",
+  send: "Nouveau courrier",
+  inbox: "Reçus",
+  sent: "Envoyés",
+  tracking: "Suivi",
+  departments: "Structures",
+  accounts: "Comptes",
+  settings: "Paramètres",
+};
 
 function BrandMark({ compact = false }: { compact?: boolean }) {
   return <BrandLogo compact={compact} />;
@@ -205,7 +209,7 @@ export function AppShell({
   };
 
   const current =
-    ALL_NAV.find((item) => item.key === view)?.label ?? "Mailaka";
+    VIEW_LABELS[view];
 
   const userMenu = (
     <DropdownMenu>
@@ -298,6 +302,16 @@ export function AppShell({
                   </SheetHeader>
                   <div className="flex flex-1 flex-col overflow-y-auto">
                     <BrandMark />
+                    <Button
+                      className="mt-4 w-full gap-2"
+                      onClick={() => {
+                        onViewChange("send");
+                        setMobileNavOpen(false);
+                      }}
+                    >
+                      <Upload className="size-4" />
+                      Nouveau courrier
+                    </Button>
                     <div className="mt-6 flex-1">
                       <NavList
                         view={view}
@@ -326,6 +340,17 @@ export function AppShell({
               </div>
             </div>
             <div className="flex items-center gap-1.5">
+              {view !== "send" ? (
+                <Button
+                  size="sm"
+                  className="gap-1.5"
+                  onClick={() => onViewChange("send")}
+                  title="Rédiger un nouveau courrier"
+                >
+                  <Upload className="size-4" />
+                  <span className="hidden sm:inline">Nouveau</span>
+                </Button>
+              ) : null}
               <NotificationsBell
                 onOpenDocument={onOpenDocument}
                 onOpenAccounts={() => onViewChange("accounts")}

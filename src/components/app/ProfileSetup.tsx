@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { FileText, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { FileText, LogOut, UserRound } from "lucide-react";
 import { useNavigate } from "react-router";
 
 /**

@@ -12,7 +12,7 @@ import {
 import { documentStatusValidator, summaryStatusValidator } from "./schema";
 import type { Doc, Id } from "./_generated/dataModel";
 import { pushNotification } from "./inAppNotifications";
-import { assertRateLimit, sanitizeText } from "./lib/security";
+import { assertRateLimit } from "./lib/security";
 
 type DbCtx = QueryCtx | MutationCtx;
 
@@ -87,12 +87,6 @@ async function departmentName(
 
 function displayName(user: { name?: string | null; email?: string | null }) {
   return user.name?.trim() || user.email || "Utilisateur";
-}
-
-function generatePublicRef() {
-  const y = new Date().getFullYear();
-  const seq = String(Math.floor(1 + Math.random() * 98)).padStart(3, "0");
-  return `N°${seq}-${y}/MNDPT`;
 }
 
 /**
@@ -2368,7 +2362,7 @@ export const purgeAllDocuments = mutation({
   args: {
     confirm: v.literal("SUPPRIMER_TOUS_LES_DOCUMENTS"),
   },
-  handler: async (ctx, args) => {
+  handler: async (ctx) => {
     const userId = await requireUserId(ctx);
     const me = await ctx.db.get(userId);
     if (!me || !isAdminRole(me.role)) {

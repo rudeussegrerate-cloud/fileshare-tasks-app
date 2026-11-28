@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Building2, Check, MapPin, Send, User } from "lucide-react";
+import { Check, MapPin, Send, User } from "lucide-react";
 
 export type JourneyNode = {
   id: string;

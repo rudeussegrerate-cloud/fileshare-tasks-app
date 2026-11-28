@@ -8,10 +8,6 @@ import {
   ArrowLeft,
   Building2,
   Inbox,
-  Loader2,
-  Megaphone,
-  MessageCircle,
-  Newspaper,
   Send,
   UserCheck,
   Users,
@@ -76,7 +72,6 @@ export function DashboardHome({
   );
 
   const inbox = useQuery(api.documents.inboxAll);
-  const unreadMsg = useQuery(api.chat.unreadTotal);
   const pendingJoin = useQuery(
     api.departmentMembership.listPendingRequests,
     me?.isChef || me?.isAdmin ? {} : "skip",
@@ -138,7 +133,6 @@ export function DashboardHome({
           pendingAccounts={me.pendingAccounts ?? 0}
           pendingJoins={pendingJoin?.length ?? 0}
           awaiting={awaiting}
-          unreadMsg={0}
           onNavigate={onNavigate}
         />
       ) : null}
@@ -346,28 +340,17 @@ function Section({
   );
 }
 
-function LoadingLine({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
-      <Loader2 className="size-4 animate-spin" />
-      {label}
-    </div>
-  );
-}
-
 function AlertsBlock({
   isAdmin,
   pendingAccounts,
   pendingJoins,
   awaiting,
-  unreadMsg,
   onNavigate,
 }: {
   isAdmin: boolean;
   pendingAccounts: number;
   pendingJoins: number;
   awaiting: number;
-  unreadMsg: number;
   onNavigate: (view: AppView) => void;
 }) {
   const items: Array<{

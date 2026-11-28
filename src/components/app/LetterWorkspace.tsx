@@ -26,8 +26,35 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
+
+function ToolBtn({
+  onClick,
+  title: tip,
+  children,
+  disabled,
+}: {
+  onClick: () => void;
+  title: string;
+  children: ReactNode;
+  disabled?: boolean;
+}) {
+  return (
+    <Button
+      type="button"
+      size="icon"
+      variant="ghost"
+      className="size-8"
+      title={tip}
+      disabled={disabled}
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={onClick}
+    >
+      {children}
+    </Button>
+  );
+}
 
 /**
  * Éditeur de courrier A4 :
@@ -164,31 +191,6 @@ export function LetterWorkspace() {
       toast.error(e instanceof Error ? e.message : "Export PDF impossible");
     }
   };
-
-  const ToolBtn = ({
-    onClick,
-    title: tip,
-    children,
-    disabled,
-  }: {
-    onClick: () => void;
-    title: string;
-    children: React.ReactNode;
-    disabled?: boolean;
-  }) => (
-    <Button
-      type="button"
-      size="icon"
-      variant="ghost"
-      className="size-8"
-      title={tip}
-      disabled={disabled}
-      onMouseDown={(e) => e.preventDefault()}
-      onClick={onClick}
-    >
-      {children}
-    </Button>
-  );
 
   return (
     <div className="flex h-[calc(100vh-5.5rem)] min-h-[520px] flex-col overflow-hidden rounded-xl border border-border bg-muted/20 shadow-sm">

@@ -16,7 +16,6 @@ import {
   exportAsPdf,
   exportAsWordAsync,
 } from "@/lib/letterEditor";
-import { cn } from "@/lib/utils";
 import { useAction, useMutation, useQuery } from "convex/react";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";

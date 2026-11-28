@@ -44,7 +44,6 @@ import {
   Plus,
   Trash2,
   UserPlus,
-  UserRound,
   Users,
   X,
 } from "lucide-react";

@@ -10,19 +10,14 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
-import { cn } from "@/lib/utils";
 import { useMutation, useQuery } from "convex/react";
 import {
   Archive,
   ArchiveRestore,
   Download,
-  ExternalLink,
-  Printer,
-  FileText,
   Loader2,
   RefreshCw,
   Sparkles,
-  CheckCircle2,
   Reply,
   Trash2,
 } from "lucide-react";
@@ -31,7 +26,6 @@ import { toast } from "sonner";
 import JSZip from "jszip";
 import {
   STATUS_META,
-  STATUS_ORDER,
   StatusBadge,
   FileThumb,
   formatBytes,
@@ -39,14 +33,12 @@ import {
   structureRecipient,
   structureSender,
   type DocumentStatus,
-  PREDEFINED_TASKS,
 } from "./shared";
 import { ReplyComposer } from "./ReplyComposer";
 import {
   CourrierJourneyMap,
   buildJourneyNodes,
 } from "./CourrierJourneyMap";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

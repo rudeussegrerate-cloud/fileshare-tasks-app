@@ -1,5 +1,4 @@
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
@@ -9,9 +8,7 @@ import { useQuery } from "convex/react";
 import {
   Archive,
   Download,
-  FileText,
   Inbox,
-  Loader2,
   Search,
   Send,
 } from "lucide-react";
@@ -21,37 +18,32 @@ import {
   EmptyState,
   STATUS_META,
   StatusBadge,
-  MailKindBadge,
-  FileThumb,
-  formatBytes,
   formatDateTime,
   structureRecipient,
   structureSender,
   type DocumentStatus,
-  UrgentBadge,
 } from "./shared";
 
 type Mode = "inbox" | "sent";
 
 function filtersFor(mode: Mode): Array<{ key: "all" | DocumentStatus | "urgent" | "a_traiter"; label: string }> {
   if (mode === "inbox") {
+    // Les courriers classés (traite) restent accessibles via le bouton Archives.
     return [
       { key: "all", label: "Tous" },
-      { key: "envoye", label: "Reçus" },
       { key: "a_traiter", label: "À traiter" },
+      { key: "envoye", label: "Non ouverts" },
+      { key: "urgent", label: "Urgents" },
       { key: "en_retard", label: "En retard" },
-      { key: "urgent", label: "Urgent" },
-      { key: "traite", label: "Classés" },
     ];
   }
   return [
     { key: "all", label: "Tous" },
-    { key: "envoye", label: "Envoyé" },
-    { key: "consulte", label: "Lu" },
-    { key: "en_cours", label: "En traitement" },
+    { key: "envoye", label: "Envoyés" },
+    { key: "en_cours", label: "En cours" },
     { key: "en_retard", label: "En retard" },
-    { key: "urgent", label: "Urgent" },
-    { key: "traite", label: "Classé" },
+    { key: "urgent", label: "Urgents" },
+    { key: "traite", label: "Classés" },
   ];
 }
 
@@ -471,6 +463,18 @@ export function DocumentsList({
                           ) : null}
                           {formatDateTime(document.createdAt)}
                         </p>
+                        {mode === "inbox" &&
+                        (document.tasks?.length || document.dueAt) ? (
+                          <p className="mt-1 truncate text-[11px] font-medium text-brand">
+                            {"👉 Attendu : "}
+                            {document.tasks?.length
+                              ? document.tasks.join(" · ")
+                              : "Traitement"}
+                            {document.dueAt
+                              ? ` · avant le ${formatDateTime(document.dueAt)}`
+                              : ""}
+                          </p>
+                        ) : null}
                       </div>
 
                       {/* Personne */}
