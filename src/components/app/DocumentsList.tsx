@@ -1,5 +1,4 @@
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
@@ -9,9 +8,7 @@ import { useQuery } from "convex/react";
 import {
   Archive,
   Download,
-  FileText,
   Inbox,
-  Loader2,
   Search,
   Send,
 } from "lucide-react";
@@ -21,14 +18,10 @@ import {
   EmptyState,
   STATUS_META,
   StatusBadge,
-  MailKindBadge,
-  FileThumb,
-  formatBytes,
   formatDateTime,
   structureRecipient,
   structureSender,
   type DocumentStatus,
-  UrgentBadge,
 } from "./shared";
 
 type Mode = "inbox" | "sent";

@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/convex/_generated/api";
 import { cn } from "@/lib/utils";
 import { useAction, useMutation, useQuery } from "convex/react";
-import { Loader2, Mail, Settings2, Sparkles, X } from "lucide-react";
+import { Loader2, Settings2, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -22,7 +22,6 @@ import {
   onTourActiveChange,
   type TourView,
 } from "@/lib/botTour";
-import { animate } from "animejs";
 
 const VOICE_KEY = "scandoc-bot-voice";
 

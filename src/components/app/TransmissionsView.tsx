@@ -44,6 +44,23 @@ const MODE_LABEL: Record<string, string> = {
 
 type Tab = "inbox" | "sent";
 
+/** Ligne enrichie renvoyée par api.transmissions.inbox / .sent. */
+type TransmissionRow = {
+  _id: Id<"transmissions">;
+  objet: string;
+  fileName: string;
+  publicRef?: string;
+  fromEntityName: string;
+  toEntityName: string;
+  status: string;
+  routingMode: string;
+  isAmpliation: boolean;
+  taskLabel?: string;
+  fromUserName?: string;
+  comment?: string;
+  createdAt: number;
+};
+
 export function TransmissionsView() {
   const [tab, setTab] = useState<Tab>("inbox");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -61,7 +78,7 @@ export function TransmissionsView() {
   const forward = useMutation(api.transmissions.forward);
 
   const rows = (tab === "inbox" ? inbox : sent) as
-    | Array<Record<string, any>>
+    | Array<TransmissionRow>
     | undefined;
 
   async function handleStatus(

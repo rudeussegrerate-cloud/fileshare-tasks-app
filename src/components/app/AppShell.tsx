@@ -20,13 +20,9 @@ import { cn } from "@/lib/utils";
 import { useQuery } from "convex/react";
 import {
   Building2,
-  Share2,
   Inbox,
   LayoutDashboard,
-  Network,
   LogOut,
-  Megaphone,
-  Newspaper,
   Menu,
   Send,
   Settings,

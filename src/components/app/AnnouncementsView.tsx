@@ -18,21 +18,11 @@ import {
   Loader2,
   Lock,
   Megaphone,
-  Pin,
-  Trash2,
   UserRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { formatDateTime, initialsOf } from "./shared";
 
-const REACTIONS = ["👍", "❤️", "👏", "🎉", "😮"] as const;
-
-const PRIORITY_LABEL: Record<string, string> = {
-  normal: "Normale",
-  important: "Importante",
-  urgent: "Urgente",
-};
 
 export function AnnouncementsView() {
   const me = useQuery(api.workspace.me);

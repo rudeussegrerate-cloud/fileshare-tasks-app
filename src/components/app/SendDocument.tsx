@@ -1,14 +1,6 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,26 +14,16 @@ import {
   ArrowRight,
   Building2,
   Camera,
-  CheckCircle2,
   FileText,
   Loader2,
   Plus,
   Send,
   Trash2,
-  UserRound,
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { PresenceDot } from "./PresenceDot";
-import { EmptyState, formatBytes, initialsOf , PREDEFINED_TASKS } from "./shared";
-
-const ONLINE_MS = 2 * 60 * 1000;
-function isOnline(lastSeenAt?: number | null) {
-  return Boolean(lastSeenAt && Date.now() - lastSeenAt < ONLINE_MS);
-}
-
-
+import { EmptyState, formatBytes, PREDEFINED_TASKS } from "./shared";
 
 const ACCEPT_DOCS =
   ".pdf,.doc,.docx,.odt,.rtf,.txt,.md,.csv,.xls,.xlsx,.json,.xml,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain,text/csv";

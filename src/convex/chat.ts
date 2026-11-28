@@ -3,7 +3,7 @@ import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query, type MutationCtx } from "./_generated/server";
 import { pushNotification } from "./inAppNotifications";
-import { assertRateLimit, sanitizeText, writeAudit } from "./lib/security";
+import { assertRateLimit, sanitizeText } from "./lib/security";
 
 async function requireUser(ctx: MutationCtx | { db: any; auth: any }) {
   const userId = await getAuthUserId(ctx);

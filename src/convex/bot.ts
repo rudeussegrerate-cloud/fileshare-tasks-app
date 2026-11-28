@@ -1,7 +1,6 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { v } from "convex/values";
 import { internalMutation, internalQuery, mutation, query } from "./_generated/server";
-import type { Id } from "./_generated/dataModel";
 
 const MOODS = ["joyeux", "calme", "motivant", "sérieux", "blagueur"] as const;
 const COLORS = ["navy", "teal", "amber", "rose", "violet"] as const;

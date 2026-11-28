@@ -15,7 +15,6 @@ import { TrackingView } from "@/components/app/TrackingView";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { useMutation, useQuery } from "convex/react";
-import { Loader2 } from "lucide-react";
 import { MndptLoader } from "@/components/MndptLoader";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -25,6 +24,17 @@ const FloatingAssistant = lazy(() =>
     default: m.FloatingAssistant,
   })),
 );
+
+const VIEW_TITLES: Record<AppView, string> = {
+  home: "Tableau de bord",
+  send: "Nouveau courrier",
+  inbox: "Courriers reçus",
+  sent: "Courriers envoyés",
+  tracking: "Suivi",
+  departments: "Structures",
+  accounts: "Comptes",
+  settings: "Paramètres",
+};
 
 class ViewErrorBoundary extends React.Component<
   { children: React.ReactNode; label: string },
@@ -70,13 +80,16 @@ export default function Dashboard() {
 
   // Évite le spinner infini si workspace.me ne répond jamais (token périmé)
   useEffect(() => {
-    if (me !== undefined) {
-      setMeTimedOut(false);
-      return;
-    }
+    if (me !== undefined) return;
     const t = window.setTimeout(() => setMeTimedOut(true), 45_000);
     return () => window.clearTimeout(t);
   }, [me]);
+
+  // Changement de rubrique : revenir en haut de page + titre d'onglet explicite
+  useEffect(() => {
+    document.title = `Mailaka — ${VIEW_TITLES[view]}`;
+    window.scrollTo({ top: 0 });
+  }, [view]);
 
 
   // On first load: promote the very first account to DG and give this account

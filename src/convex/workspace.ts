@@ -261,33 +261,6 @@ export const syncProfile = mutation({
  * Inutile si un root réel existe déjà.
  */
 
-/** Supprime sessions + refresh tokens + compte auth pour un userId. */
-async function cascadeDeleteAuthForUser(
-  ctx: MutationCtx,
-  userId: Id<"users">,
-) {
-  const sessions = await ctx.db
-    .query("authSessions")
-    .withIndex("userId", (q) => q.eq("userId", userId))
-    .collect();
-  for (const session of sessions) {
-    const tokens = await ctx.db
-      .query("authRefreshTokens")
-      .withIndex("sessionId", (q) => q.eq("sessionId", session._id))
-      .collect();
-    for (const token of tokens) {
-      await ctx.db.delete(token._id);
-    }
-    await ctx.db.delete(session._id);
-  }
-  const accounts = (
-    await ctx.db.query("authAccounts").collect()
-  ).filter((a) => a.userId === userId);
-  for (const account of accounts) {
-    await ctx.db.delete(account._id);
-  }
-}
-
 /**
  * Libère un email dont le profil users a été effacé mais dont les
  * identifiants auth (authAccounts) existent encore — cas typique après
