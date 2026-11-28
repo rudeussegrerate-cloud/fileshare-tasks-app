@@ -28,23 +28,22 @@ type Mode = "inbox" | "sent";
 
 function filtersFor(mode: Mode): Array<{ key: "all" | DocumentStatus | "urgent" | "a_traiter"; label: string }> {
   if (mode === "inbox") {
+    // Les courriers classés (traite) restent accessibles via le bouton Archives.
     return [
       { key: "all", label: "Tous" },
-      { key: "envoye", label: "Reçus" },
       { key: "a_traiter", label: "À traiter" },
+      { key: "envoye", label: "Non ouverts" },
+      { key: "urgent", label: "Urgents" },
       { key: "en_retard", label: "En retard" },
-      { key: "urgent", label: "Urgent" },
-      { key: "traite", label: "Classés" },
     ];
   }
   return [
     { key: "all", label: "Tous" },
-    { key: "envoye", label: "Envoyé" },
-    { key: "consulte", label: "Lu" },
-    { key: "en_cours", label: "En traitement" },
+    { key: "envoye", label: "Envoyés" },
+    { key: "en_cours", label: "En cours" },
     { key: "en_retard", label: "En retard" },
-    { key: "urgent", label: "Urgent" },
-    { key: "traite", label: "Classé" },
+    { key: "urgent", label: "Urgents" },
+    { key: "traite", label: "Classés" },
   ];
 }
 
@@ -464,6 +463,18 @@ export function DocumentsList({
                           ) : null}
                           {formatDateTime(document.createdAt)}
                         </p>
+                        {mode === "inbox" &&
+                        (document.tasks?.length || document.dueAt) ? (
+                          <p className="mt-1 truncate text-[11px] font-medium text-brand">
+                            {"👉 Attendu : "}
+                            {document.tasks?.length
+                              ? document.tasks.join(" · ")
+                              : "Traitement"}
+                            {document.dueAt
+                              ? ` · avant le ${formatDateTime(document.dueAt)}`
+                              : ""}
+                          </p>
+                        ) : null}
                       </div>
 
                       {/* Personne */}
